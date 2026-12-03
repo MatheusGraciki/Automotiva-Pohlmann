@@ -1,7 +1,5 @@
-export default function HomePage() {
-  return (
-    <main id="inicio">
-      <h1>Pohlmann Automotiva</h1>
-    </main>
-  );
+import { Home } from "@/app/view/home";
+
+export default function Page() {
+  return <Home />;
 }
