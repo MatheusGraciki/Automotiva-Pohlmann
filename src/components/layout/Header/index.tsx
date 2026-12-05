@@ -4,17 +4,18 @@ import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { navigationItems } from "@/config/navigation";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
-import { MobileMenu } from "./MobileMenu";
+import { MobileMenu } from "../MobileMenu";
+import "./index.css";
 
 export function Header() {
   const availableItems = navigationItems.filter((item) => item.available);
 
   return (
     <header className="site-header">
-      <Container className="site-header__inner">
+      <Container className="site-header-inner">
         <a
           aria-label="Pohlmann Automotiva - início"
-          className="site-header__brand"
+          className="site-header-brand"
           href="#inicio"
         >
           <Image
@@ -37,7 +38,7 @@ export function Header() {
         </nav>
 
         <Button
-          className="site-header__quote"
+          className="site-header-quote"
           href={createWhatsAppUrl()}
           rel="noreferrer"
           target="_blank"

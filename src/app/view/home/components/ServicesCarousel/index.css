@@ -1,0 +1,78 @@
+.services-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.services-carousel-cards {
+  --card-gap: var(--space-3);
+
+  display: flex;
+  gap: var(--card-gap);
+  cursor: grab;
+  overflow-x: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.services-carousel-cards[data-dragging] {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.services-carousel-cards > li {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 min(90%, 19.5rem);
+  scroll-snap-align: start;
+}
+
+.services-carousel-arrow {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--dark) 16%, transparent);
+  cursor: pointer;
+}
+
+.services-carousel-arrow:hover {
+  border-color: var(--dark);
+}
+
+.services-carousel-cards:focus-visible,
+.services-carousel-arrow:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.services-carousel-previous {
+  inset-inline-start: -1rem;
+}
+
+.services-carousel-next {
+  inset-inline-end: -1rem;
+}
+
+@media (min-width: 40rem) {
+  .services-carousel-cards > li {
+    flex-basis: max(14rem, calc((100% - 2 * var(--card-gap)) / 3));
+  }
+}
+
+@media (min-width: 64rem) {
+  .services-carousel-cards > li {
+    flex-basis: max(13rem, calc((100% - 3 * var(--card-gap)) / 4));
+  }
+}

@@ -1,0 +1,37 @@
+.services {
+  padding-block: var(--section-space);
+  background: var(--surface);
+}
+
+.services-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.services-heading .section-heading-eyebrow {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text);
+}
+
+.services-heading .section-heading-title {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.services-heading .section-heading-description {
+  color: var(--text);
+}
+
+@media (min-width: 64rem) {
+  .services-layout {
+    grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .services-heading .section-heading-title {
+    font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+  }
+}

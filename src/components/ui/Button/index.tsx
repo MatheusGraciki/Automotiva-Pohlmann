@@ -3,6 +3,7 @@ import type {
   ButtonHTMLAttributes,
   ReactNode,
 } from "react";
+import "./index.css";
 
 type ButtonVariant = "primary" | "outline";
 
@@ -30,7 +31,7 @@ type NativeButtonProps = SharedButtonProps &
 type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 function getButtonClasses(variant: ButtonVariant, className?: string) {
-  return ["button", `button--${variant}`, className].filter(Boolean).join(" ");
+  return ["button", `button-${variant}`, className].filter(Boolean).join(" ");
 }
 
 export function Button(props: ButtonProps) {

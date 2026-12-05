@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { navigationItems } from "@/config/navigation";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
+import "./index.css";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +43,7 @@ export function MobileMenu() {
         }
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
-        className="site-header__menu-toggle"
+        className="site-header-menu-toggle"
         onClick={() => setIsOpen((open) => !open)}
         type="button"
       >
@@ -50,13 +51,13 @@ export function MobileMenu() {
       </button>
 
       <div
-        className="site-header__mobile-panel"
+        className="site-header-mobile-panel"
         hidden={!isOpen}
         id="mobile-navigation"
       >
         <Container>
           <nav aria-label="Navegação principal" className="mobile-navigation">
-            <ul className="mobile-navigation__links">
+            <ul className="mobile-navigation-links">
               {availableItems.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} onClick={closeMenu}>
@@ -66,7 +67,7 @@ export function MobileMenu() {
               ))}
             </ul>
             <Button
-              className="mobile-navigation__quote"
+              className="mobile-navigation-quote"
               href={createWhatsAppUrl()}
               rel="noreferrer"
               target="_blank"

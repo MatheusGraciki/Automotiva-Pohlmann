@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import "./index.css";
 
 type ContainerProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;

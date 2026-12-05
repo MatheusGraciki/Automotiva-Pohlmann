@@ -22,6 +22,10 @@ pnpm typecheck
 pnpm format:check
 ```
 
+## Convenção CSS
+
+Use kebab-case nas classes CSS do projeto, como `site-header` e `button-primary`, tanto nos seletores quanto no JSX.
+
 ## Build estático
 
 ```bash

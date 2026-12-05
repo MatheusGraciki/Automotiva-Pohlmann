@@ -6,7 +6,7 @@ export type NavigationItem = {
 
 export const navigationItems = [
   { label: "Início", href: "#inicio", available: true },
-  { label: "Serviços", href: "#servicos", available: false },
+  { label: "Serviços", href: "#servicos", available: true },
   { label: "Sobre nós", href: "#sobre", available: false },
   { label: "Avaliações", href: "#avaliacoes", available: false },
   { label: "Contato", href: "#contato", available: false },
