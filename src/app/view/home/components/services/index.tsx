@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/sectionHeading";
-import { complementaryServices, featuredServices } from "../../data/services";
+import { complementaryServices, featuredServices } from "./data";
 import { ServiceCard } from "./serviceCard";
 import { ServicesCarousel } from "./servicesCarousel";
 import "./index.css";

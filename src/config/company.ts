@@ -1,7 +1,6 @@
 type Company = {
   name: string;
-  whatsappNumber: string;
-  quoteMessage: string;
+  whatsapp: { displayNumber: string; quoteMessage: string; url: string };
   instagram?: { handle: string; url: string };
   address?: {
     street: string;
@@ -17,11 +16,18 @@ type Company = {
   directionsUrl?: string;
 };
 
-export const company: Company = {
-  name: "Pohlmann Automotiva",
-  whatsappNumber: "5547984887361",
+const whatsapp = {
+  displayNumber: "(47) 98488-7361",
   quoteMessage:
     "Olá! Gostaria de solicitar um orçamento para um serviço na Pohlmann Automotiva.",
+};
+
+export const company: Company = {
+  name: "Pohlmann Automotiva",
+  whatsapp: {
+    ...whatsapp,
+    url: `https://wa.me/5547984887361?text=${encodeURIComponent(whatsapp.quoteMessage)}`,
+  },
   address: {
     street: "Rua Augusto Schmidt",
     number: "202",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FaWhatsapp } from "react-icons/fa6";
 import {
   ArrowDown,
   Handshake,
@@ -8,9 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { company } from "@/config/company";
-import { createWhatsAppUrl } from "@/utils/whatsapp";
 import "./index.css";
 
 const benefits = [
@@ -37,11 +36,15 @@ export function Hero() {
             <div className="hero-action-buttons">
               <Button
                 className="hero-quote"
-                href={createWhatsAppUrl()}
+                href={company.whatsapp.url}
                 rel="noreferrer"
                 target="_blank"
               >
-                <WhatsAppIcon />
+                <FaWhatsapp
+                  aria-hidden="true"
+                  className="whatsapp-icon"
+                  focusable="false"
+                />
                 Solicitar orçamento
               </Button>
               {company.directionsUrl && (

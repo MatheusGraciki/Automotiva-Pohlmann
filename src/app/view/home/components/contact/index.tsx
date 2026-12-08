@@ -1,16 +1,11 @@
-import { Camera, Clock, MapPin, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 import Image from "next/image";
+import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/sectionHeading";
-import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { company } from "@/config/company";
-import { createWhatsAppUrl } from "@/utils/whatsapp";
 import "./index.css";
-
-function formatPhone(number: string) {
-  return number.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
-}
 
 export function Contact() {
   const {
@@ -20,9 +15,9 @@ export function Contact() {
     mapsEmbedUrl,
     mapsUrl,
     openingHours,
+    whatsapp,
   } = company;
   const locationUrl = directionsUrl ?? mapsUrl;
-  const whatsappUrl = createWhatsAppUrl();
 
   return (
     <section aria-labelledby="contact-title" className="contact" id="contato">
@@ -56,12 +51,12 @@ export function Contact() {
 
             <div className="contact-detail">
               <dt>
-                <WhatsAppIcon />
+                <FaWhatsapp aria-hidden="true" focusable="false" />
                 WhatsApp
               </dt>
               <dd>
-                <a href={whatsappUrl} rel="noreferrer" target="_blank">
-                  {formatPhone(company.whatsappNumber)}
+                <a href={whatsapp.url} rel="noreferrer" target="_blank">
+                  {whatsapp.displayNumber}
                 </a>
               </dd>
             </div>
@@ -87,7 +82,7 @@ export function Contact() {
             {instagram && (
               <div className="contact-detail">
                 <dt>
-                  <Camera aria-hidden="true" size={24} />
+                  <FaInstagram aria-hidden="true" focusable="false" />
                   Instagram
                 </dt>
                 <dd>
@@ -100,8 +95,12 @@ export function Contact() {
           </dl>
 
           <div className="contact-actions">
-            <Button href={whatsappUrl} rel="noreferrer" target="_blank">
-              <WhatsAppIcon />
+            <Button href={whatsapp.url} rel="noreferrer" target="_blank">
+              <FaWhatsapp
+                aria-hidden="true"
+                className="whatsapp-icon"
+                focusable="false"
+              />
               Solicitar orçamento
             </Button>
             {locationUrl && (

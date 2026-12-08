@@ -1,0 +1,18 @@
+.site-footer-contact ul {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.site-footer address {
+  align-items: flex-start;
+}
+
+.site-footer address svg {
+  margin-top: var(--space-1);
+}
+
+.site-footer li svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}

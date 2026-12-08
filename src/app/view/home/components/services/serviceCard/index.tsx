@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Service } from "../../../data/services";
+import type { Service } from "../data";
 import "./index.css";
 
 type ServiceCardProps = {

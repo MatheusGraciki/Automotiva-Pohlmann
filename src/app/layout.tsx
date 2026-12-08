@@ -22,6 +22,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Pohlmann Automotiva",
   description: "Website institucional da Pohlmann Automotiva.",
+  icons: { icon: "/images/brand/favicon.png" },
 };
 
 export default function RootLayout({
@@ -33,9 +34,7 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable}`}>
       <body>
         <Header />
-          <main>
-            {children}
-          </main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

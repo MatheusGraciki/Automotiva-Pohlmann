@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
-import { navigationItems } from "@/config/navigation";
-import { createWhatsAppUrl } from "@/utils/whatsapp";
+import { company } from "@/config/company";
+import { availableNavigationItems } from "@/config/navigation";
 import "./index.css";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const availableItems = navigationItems.filter((item) => item.available);
 
   useEffect(() => {
     if (!isOpen) {
@@ -58,7 +57,7 @@ export function MobileMenu() {
         <Container>
           <nav aria-label="Navegação principal" className="mobile-navigation">
             <ul className="mobile-navigation-links">
-              {availableItems.map((item) => (
+              {availableNavigationItems.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} onClick={closeMenu}>
                     {item.label}
@@ -68,11 +67,15 @@ export function MobileMenu() {
             </ul>
             <Button
               className="mobile-navigation-quote"
-              href={createWhatsAppUrl()}
+              href={company.whatsapp.url}
               rel="noreferrer"
               target="_blank"
             >
-              <WhatsAppIcon />
+              <FaWhatsapp
+                aria-hidden="true"
+                className="whatsapp-icon"
+                focusable="false"
+              />
               Solicitar orçamento
             </Button>
           </nav>
