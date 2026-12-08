@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
+  Children,
   useEffect,
   useId,
   useRef,
@@ -11,20 +12,13 @@ import {
 } from "react";
 import "./index.css";
 
+const legacyScrollEndDelay = 120;
+
 type MouseDrag = {
   pointerId: number;
   startX: number;
   startScroll: number;
 };
-
-function scrollOneCard(track: HTMLUListElement, direction: -1 | 1) {
-  const [first, second] = track.children;
-  if (!first || !second) return;
-
-  const step =
-    second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-  track.scrollBy({ left: direction * step });
-}
 
 function getLoopWidth(track: HTMLUListElement) {
   const first = track.firstElementChild;
@@ -34,8 +28,7 @@ function getLoopWidth(track: HTMLUListElement) {
   return copy.getBoundingClientRect().left - first.getBoundingClientRect().left;
 }
 
-function normalizeLoop(track: HTMLUListElement) {
-  const width = getLoopWidth(track);
+function normalizeLoop(track: HTMLUListElement, width = getLoopWidth(track)) {
   if (width > 0 && track.scrollLeft >= width - 0.5) {
     track.scrollTo({
       left: Math.max(0, track.scrollLeft - width),
@@ -48,25 +41,31 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
   const trackId = useId();
   const trackRef = useRef<HTMLUListElement>(null);
   const mouseDrag = useRef<MouseDrag | null>(null);
-  const touching = useRef(false);
+  const isTouching = useRef(false);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    let settleTimer: number | undefined;
     const settleLoop = () => {
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(() => {
-        if (!mouseDrag.current && !touching.current) normalizeLoop(track);
-      }, 120);
+      if (!mouseDrag.current && !isTouching.current) normalizeLoop(track);
     };
 
-    track.addEventListener("scroll", settleLoop, { passive: true });
+    if ("onscrollend" in document.documentElement) {
+      track.addEventListener("scrollend", settleLoop);
+      return () => track.removeEventListener("scrollend", settleLoop);
+    }
 
+    let timer: number | undefined;
+    function scheduleSettle() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settleLoop, legacyScrollEndDelay);
+    }
+
+    track.addEventListener("scroll", scheduleSettle, { passive: true });
     return () => {
-      window.clearTimeout(settleTimer);
-      track.removeEventListener("scroll", settleLoop);
+      window.clearTimeout(timer);
+      track.removeEventListener("scroll", scheduleSettle);
     };
   }, []);
 
@@ -74,11 +73,19 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
     const track = trackRef.current;
     if (!track) return;
 
-    normalizeLoop(track);
-    if (direction === -1 && track.scrollLeft < 1) {
-      track.scrollTo({ left: getLoopWidth(track), behavior: "instant" });
+    const [first, second] = track.children;
+    if (!first || !second) return;
+
+    const step =
+      second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const width = getLoopWidth(track);
+    normalizeLoop(track, width);
+    if (direction === -1 && width > 0 && track.scrollLeft < 1) {
+      track.scrollTo({ left: width - step, behavior: "instant" });
+      return;
     }
-    scrollOneCard(track, direction);
+
+    track.scrollBy({ left: direction * step });
   }
 
   function startDrag(event: PointerEvent<HTMLUListElement>) {
@@ -117,7 +124,7 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
       const track = event.currentTarget;
       track.scrollTo({ left: track.scrollLeft, behavior: "instant" });
     }
-    touching.current = event.touches.length > 0;
+    isTouching.current = event.touches.length > 0;
   }
 
   return (
@@ -136,7 +143,18 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
         role="list"
         tabIndex={0}
       >
-        {children}
+        {Children.map(children, (card) => (
+          <li>{card}</li>
+        ))}
+        {Children.map(children, (card, index) => (
+          <li
+            aria-hidden="true"
+            data-loop-start={index === 0 ? "" : undefined}
+            inert
+          >
+            {card}
+          </li>
+        ))}
       </ul>
       <button
         aria-controls={trackId}

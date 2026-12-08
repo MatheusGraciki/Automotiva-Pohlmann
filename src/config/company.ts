@@ -2,7 +2,7 @@ type Company = {
   name: string;
   whatsappNumber: string;
   quoteMessage: string;
-  instagram: { handle: string; url: string };
+  instagram?: { handle: string; url: string };
   address?: {
     street: string;
     number: string;

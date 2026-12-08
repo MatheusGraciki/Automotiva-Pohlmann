@@ -1,12 +1,12 @@
-import { Camera, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Camera, Clock, MapPin, Navigation } from "lucide-react";
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/sectionHeading";
+import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { company } from "@/config/company";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
-import "./Contact.css";
+import "./index.css";
 
 function formatPhone(number: string) {
   return number.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
@@ -84,17 +84,19 @@ export function Contact() {
               </div>
             ) : null}
 
-            <div className="contact-detail">
-              <dt>
-                <Camera aria-hidden="true" size={24} />
-                Instagram
-              </dt>
-              <dd>
-                <a href={instagram.url} rel="noreferrer" target="_blank">
-                  {instagram.handle}
-                </a>
-              </dd>
-            </div>
+            {instagram && (
+              <div className="contact-detail">
+                <dt>
+                  <Camera aria-hidden="true" size={24} />
+                  Instagram
+                </dt>
+                <dd>
+                  <a href={instagram.url} rel="noreferrer" target="_blank">
+                    {instagram.handle}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
 
           <div className="contact-actions">

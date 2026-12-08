@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { navigationItems } from "@/config/navigation";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
-import { MobileMenu } from "../MobileMenu";
+import { MobileMenu } from "../mobileMenu";
 import "./index.css";
 
 export function Header() {

@@ -4,9 +4,9 @@ import {
   UsersRound,
   Warehouse,
 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import "./Benefits.css";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/sectionHeading";
+import "./index.css";
 
 const benefits = [
   {

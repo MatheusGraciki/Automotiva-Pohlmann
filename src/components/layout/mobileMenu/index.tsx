@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { navigationItems } from "@/config/navigation";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
 import "./index.css";

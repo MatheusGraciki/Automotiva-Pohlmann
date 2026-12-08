@@ -1,0 +1,98 @@
+.site-footer {
+  color: var(--muted-on-dark);
+  background: var(--dark-secondary);
+  font-size: 0.875rem;
+}
+
+.site-footer-content {
+  display: grid;
+  align-items: start;
+  gap: var(--space-8);
+  max-width: 64rem;
+  padding-block-start: clamp(2.5rem, 4vw, 3rem);
+}
+
+.site-footer-brand {
+  display: inline-block;
+}
+
+.site-footer-brand img {
+  display: block;
+  width: clamp(10rem, 18vw, 11.5rem);
+  max-width: 100%;
+  height: auto;
+}
+
+.site-footer-description {
+  max-width: 34ch;
+  margin-top: var(--space-3);
+}
+
+.site-footer h2 {
+  margin-bottom: var(--space-2);
+  color: var(--white);
+  font-family: var(--font-heading-family);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.site-footer li a,
+.site-footer address {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.site-footer address {
+  align-items: flex-start;
+}
+
+.site-footer address svg {
+  margin-top: var(--space-1);
+}
+
+.site-footer-directions {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.site-footer a {
+  border-radius: var(--radius-control-token);
+  transition: color 160ms ease;
+}
+
+.site-footer a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: var(--space-1);
+}
+
+.site-footer li svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.site-footer-copyright {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 48rem) {
+  .site-footer-content {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(var(--space-10), 4vw, 3.5rem);
+  }
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, Montserrat } from "next/font/google";
-import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import "@/styles/globals.css";
 
 const inter = Inter({
@@ -32,7 +33,10 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable}`}>
       <body>
         <Header />
-        {children}
+          <main>
+            {children}
+          </main>
+        <Footer />
       </body>
     </html>
   );

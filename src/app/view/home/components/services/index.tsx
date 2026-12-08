@@ -1,8 +1,8 @@
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/sectionHeading";
 import { complementaryServices, featuredServices } from "../../data/services";
-import { ServiceCard } from "../ServiceCard";
-import { ServicesCarousel } from "../ServicesCarousel";
+import { ServiceCard } from "./serviceCard";
+import { ServicesCarousel } from "./servicesCarousel";
 import "./index.css";
 
 const sectionLabel = "Nossos serviços";
@@ -21,19 +21,7 @@ export function Services() {
 
         <ServicesCarousel>
           {services.map((service) => (
-            <li key={service.id}>
-              <ServiceCard service={service} />
-            </li>
-          ))}
-          {services.map((service, index) => (
-            <li
-              aria-hidden="true"
-              data-loop-start={index === 0 ? "" : undefined}
-              inert
-              key={`copy-${service.id}`}
-            >
-              <ServiceCard service={service} />
-            </li>
+            <ServiceCard key={service.id} service={service} />
           ))}
         </ServicesCarousel>
       </Container>

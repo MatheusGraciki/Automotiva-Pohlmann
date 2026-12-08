@@ -1,17 +1,17 @@
-import { About } from "./components/About";
-import { Benefits } from "./components/Benefits";
-import { Contact } from "./components/Contact";
-import { Hero } from "./components/Hero";
-import { Services } from "./components/Services";
+import { About } from "./components/about";
+import { Benefits } from "./components/benefits";
+import { Contact } from "./components/contact";
+import { Hero } from "./components/hero";
+import { Services } from "./components/services";
 
 export function Home() {
   return (
-    <main>
+    <>
       <Hero />
       <Services />
       <About />
       <Benefits />
       <Contact />
-    </main>
+    </>
   );
 }

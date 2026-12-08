@@ -6,9 +6,9 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { WhatsAppIcon } from "@/components/ui/whatsappIcon";
 import { company } from "@/config/company";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
 import "./index.css";
