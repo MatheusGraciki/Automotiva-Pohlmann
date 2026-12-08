@@ -1,8 +1,15 @@
 import Image from "next/image";
-import { ChevronRight, Handshake, ShieldCheck, Wrench } from "lucide-react";
+import {
+  ArrowDown,
+  Handshake,
+  MapPin,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { company } from "@/config/company";
 import { createWhatsAppUrl } from "@/utils/whatsapp";
 import "./index.css";
 
@@ -27,23 +34,33 @@ export function Hero() {
           </p>
 
           <div className="hero-actions">
-            <Button
-              className="hero-quote"
-              href={createWhatsAppUrl()}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <WhatsAppIcon />
-              Solicitar orçamento
-            </Button>
-            <Button
-              className="hero-services"
-              href="#servicos"
-              variant="outline"
-            >
+            <div className="hero-action-buttons">
+              <Button
+                className="hero-quote"
+                href={createWhatsAppUrl()}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon />
+                Solicitar orçamento
+              </Button>
+              {company.directionsUrl && (
+                <Button
+                  className="hero-directions"
+                  href={company.directionsUrl}
+                  rel="noreferrer"
+                  target="_blank"
+                  variant="outline"
+                >
+                  <MapPin aria-hidden="true" />
+                  Como chegar
+                </Button>
+              )}
+            </div>
+            <a className="hero-services-link" href="#servicos">
               Conhecer nossos serviços
-              <ChevronRight aria-hidden="true" />
-            </Button>
+              <ArrowDown aria-hidden="true" size={18} />
+            </a>
           </div>
         </div>
 

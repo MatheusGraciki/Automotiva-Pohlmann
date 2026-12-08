@@ -1,0 +1,121 @@
+.contact {
+  padding-block: clamp(3rem, 10vw, 4.5rem);
+  background: var(--white);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.contact-heading .section-heading-eyebrow {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text);
+}
+
+.contact-heading .section-heading-title {
+  max-width: 22ch;
+  color: var(--dark);
+  text-wrap: balance;
+}
+
+.contact-details {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.contact-detail dt {
+  position: relative;
+  padding-inline-start: var(--space-10);
+  color: var(--dark);
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+}
+
+.contact-detail dt svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--focus-ring);
+}
+
+.contact-detail dd {
+  padding-inline-start: var(--space-10);
+  overflow-wrap: anywhere;
+}
+
+.contact-detail dd a {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-detail dd a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.contact-detail address {
+  font-style: normal;
+}
+
+.contact-hours {
+  list-style: none;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.contact-actions .button {
+  flex: 1 1 100%;
+}
+
+.contact-map,
+.contact-photo {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-card-token);
+}
+
+.contact-map {
+  height: clamp(17.5rem, 80vw, 22.5rem);
+  border: 0;
+}
+
+.contact-photo {
+  height: auto;
+}
+
+@media (min-width: 40rem) {
+  .contact-actions .button {
+    flex: 0 1 auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact {
+    padding-block: var(--section-space);
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: clamp(var(--space-12), 4.5vw, 4rem);
+  }
+
+  .contact-map {
+    height: clamp(25rem, 33vw, 30rem);
+  }
+}

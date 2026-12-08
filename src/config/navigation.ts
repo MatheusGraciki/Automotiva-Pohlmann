@@ -8,6 +8,5 @@ export const navigationItems = [
   { label: "Início", href: "#inicio", available: true },
   { label: "Serviços", href: "#servicos", available: true },
   { label: "Sobre nós", href: "#sobre", available: true },
-  { label: "Avaliações", href: "#avaliacoes", available: false },
-  { label: "Contato", href: "#contato", available: false },
+  { label: "Contato", href: "#contato", available: true },
 ] as const satisfies readonly NavigationItem[];
