@@ -18,7 +18,7 @@ export type Service = {
   icon: LucideIcon;
 };
 
-export const featuredServices: readonly Service[] = [
+export const services: readonly Service[] = [
   {
     id: "ar-condicionado",
     title: "Ar-condicionado",
@@ -59,9 +59,6 @@ export const featuredServices: readonly Service[] = [
     image: "/images/services/correia-dentada.webp",
     icon: Cog,
   },
-];
-
-export const complementaryServices: readonly Service[] = [
   {
     id: "arrefecimento",
     title: "Arrefecimento",

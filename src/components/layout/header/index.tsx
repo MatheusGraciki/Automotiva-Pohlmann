@@ -12,12 +12,12 @@ export function Header() {
     <header className="site-header">
       <Container className="site-header-inner">
         <a
-          aria-label="Pohlmann Automotiva - início"
+          aria-label={`${company.name} - início`}
           className="site-header-brand"
           href="#inicio"
         >
           <Image
-            alt="Pohlmann Automotiva"
+            alt={company.name}
             height={151}
             priority
             src="/images/brand/logo-claro.png"

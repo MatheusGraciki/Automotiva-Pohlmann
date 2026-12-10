@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BadgeCheck, Handshake, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/sectionHeading";
+import { company } from "@/config/company";
 import "./index.css";
 
 const commitments = [
@@ -34,7 +35,7 @@ export function About() {
           eyebrow="Sobre nós"
           title={
             <>
-              Automotiva <span>Pohlmann</span>
+              <span>Pohlmann</span> Automotiva
             </>
           }
           titleId="about-title"
@@ -42,19 +43,17 @@ export function About() {
         />
 
         <Image
-          alt="Chevrolet com o capô aberto no elevador da Pohlmann Automotiva"
+          alt="Mecânico trabalhando no motor de um Chevrolet no elevador da oficina"
           className="about-photo"
-          height={1433}
+          height={1402}
           loading="lazy"
-          src="/images/workshop/chevrolet-em-manutencao.webp"
-          width={1170}
+          src="/images/workshop/sobre-nos-oficina.webp"
+          width={1122}
         />
 
         <div className="about-content">
           <p>
-            A Pohlmann Automotiva é uma oficina dedicada à manutenção
-            automotiva, com foco na segurança, na qualidade dos serviços e no
-            cuidado com cada veículo.
+            {`A ${company.name} é uma oficina de manutenção automotiva em ${company.address.city}, com foco na segurança e no cuidado com cada veículo.`}
           </p>
           <p>
             Oferecemos serviços de manutenção preventiva e corretiva, com um

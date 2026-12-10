@@ -28,8 +28,8 @@ export function Hero() {
             Seu carro em <span>boas mãos.</span>
           </h1>
           <p className="hero-description">
-            Serviços automotivos com qualidade, segurança e transparência para
-            você rodar com tranquilidade.
+            Manutenção automotiva em {company.address.city}, com segurança e
+            transparência para você rodar com tranquilidade.
           </p>
 
           <div className="hero-actions">
@@ -69,7 +69,7 @@ export function Hero() {
 
         <div className="hero-photo">
           <Image
-            alt="Fachada amarela da Pohlmann Automotiva e área de manutenção com elevadores automotivos"
+            alt={`Fachada da ${company.name} em ${company.address.city}, com elevadores na área de manutenção`}
             fetchPriority="high"
             height={820}
             loading="eager"

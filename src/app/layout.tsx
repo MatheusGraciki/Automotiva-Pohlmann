@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Inter, Montserrat } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { seo } from "@/config/seo";
 import "@/styles/globals.css";
 
 const inter = Inter({
@@ -20,9 +21,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Pohlmann Automotiva",
-  description: "Website institucional da Pohlmann Automotiva.",
-  icons: { icon: "/images/brand/favicon.png" },
+  metadataBase: seo.siteUrl,
+  robots: { index: seo.indexable, follow: seo.indexable },
+  icons: { icon: seo.icon },
 };
 
 export default function RootLayout({
@@ -31,7 +32,10 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable}`}>
+    <html
+      lang={seo.language}
+      className={`${inter.variable} ${montserrat.variable}`}
+    >
       <body>
         <Header />
         <main>{children}</main>

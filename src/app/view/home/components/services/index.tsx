@@ -1,22 +1,24 @@
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/sectionHeading";
-import { complementaryServices, featuredServices } from "./data";
+import { services } from "./data";
 import { ServiceCard } from "./serviceCard";
 import { ServicesCarousel } from "./servicesCarousel";
 import "./index.css";
 
-const sectionLabel = "Nossos serviços";
-const services = [...featuredServices, ...complementaryServices];
-
 export function Services() {
   return (
-    <section aria-label={sectionLabel} className="services" id="servicos">
+    <section
+      aria-labelledby="services-title"
+      className="services"
+      id="servicos"
+    >
       <Container className="services-layout">
         <SectionHeading
           className="services-heading"
           description="Serviços automotivos essenciais para manter seu veículo em boas condições, com qualidade, segurança e atenção aos detalhes."
-          eyebrow={sectionLabel}
+          eyebrow="Nossos serviços"
           title="Manutenção completa para o seu veículo."
+          titleId="services-title"
         />
 
         <ServicesCarousel>
