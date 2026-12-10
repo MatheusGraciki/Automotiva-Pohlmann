@@ -1,5 +1,10 @@
-.site-header-menu-toggle {
+.site-header-mobile {
   display: none;
+  flex: 0 0 auto;
+}
+
+.site-header-menu-toggle {
+  display: inline-flex;
   width: 2.875rem;
   height: 2.875rem;
   align-items: center;
@@ -32,6 +37,8 @@
   top: 100%;
   right: 0;
   left: 0;
+  max-height: calc(100dvh - var(--header-height) - 1px);
+  overflow-y: auto;
   border-top: 1px solid rgb(255 255 255 / 8%);
   border-bottom: 1px solid rgb(255 255 255 / 8%);
   background: var(--dark-secondary);
@@ -82,9 +89,8 @@
   min-height: 3.375rem;
 }
 
-@media (max-width: 59.999rem) {
-  .site-header-menu-toggle {
-    display: inline-flex;
-    flex: 0 0 auto;
+@media (width < 60rem) {
+  .site-header-mobile {
+    display: block;
   }
 }

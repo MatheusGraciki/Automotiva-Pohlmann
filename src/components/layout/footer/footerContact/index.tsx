@@ -4,7 +4,15 @@ import { company } from "@/config/company";
 import "./index.css";
 
 export function FooterContact() {
-  const { address, instagram, whatsapp } = company;
+  const { address, directionsUrl, instagram, mapsUrl, whatsapp } = company;
+  const locationUrl = directionsUrl ?? mapsUrl;
+  const addressText = (
+    <span>
+      {address.street}, {address.number}
+      <br />
+      {address.city} – {address.state}
+    </span>
+  );
 
   return (
     <div className="site-footer-contact">
@@ -37,12 +45,14 @@ export function FooterContact() {
         {address && (
           <li>
             <address>
-              <MapPin aria-hidden="true" />
-              <span>
-                {address.street}, {address.number}
-                <br />
-                {address.city} – {address.state}
-              </span>
+              {locationUrl ? (
+                <a href={locationUrl} rel="noreferrer" target="_blank">
+                  <MapPin aria-hidden="true" />
+                  {addressText}
+                </a>
+              ) : (
+                addressText
+              )}
             </address>
           </li>
         )}

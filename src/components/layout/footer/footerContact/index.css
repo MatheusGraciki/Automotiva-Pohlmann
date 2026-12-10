@@ -3,8 +3,10 @@
   gap: 0.625rem;
 }
 
-.site-footer address {
+.site-footer li address a {
   align-items: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .site-footer address svg {

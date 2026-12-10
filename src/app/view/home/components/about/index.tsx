@@ -28,7 +28,12 @@ const commitments = [
 
 export function About() {
   return (
-    <section aria-labelledby="about-title" className="about" id="sobre">
+    <section
+      aria-labelledby="about-title"
+      className="about"
+      id="sobre"
+      tabIndex={-1}
+    >
       <Container className="about-layout">
         <SectionHeading
           className="about-heading"
@@ -43,7 +48,7 @@ export function About() {
         />
 
         <Image
-          alt="Mecânico trabalhando no motor de um Chevrolet no elevador da oficina"
+          alt="Mecânico trabalhando no motor de um Chevrolet sobre um elevador automotivo"
           className="about-photo"
           height={1402}
           loading="lazy"

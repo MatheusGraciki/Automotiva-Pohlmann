@@ -11,6 +11,7 @@ export function Services() {
       aria-labelledby="services-title"
       className="services"
       id="servicos"
+      tabIndex={-1}
     >
       <Container className="services-layout">
         <SectionHeading

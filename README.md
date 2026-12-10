@@ -10,16 +10,16 @@ Website institucional desenvolvido com Next.js App Router, React, TypeScript e T
 ## Desenvolvimento
 
 ```bash
-pnpm install
-pnpm dev
+npm ci
+npm dev
 ```
 
 ## Validação
 
 ```bash
-pnpm lint
-pnpm typecheck
-pnpm format:check
+npm lint
+npm typecheck
+npm format:check
 ```
 
 ## Convenção CSS
@@ -29,7 +29,7 @@ Use kebab-case nas classes CSS do projeto, como `site-header` e `button-primary`
 ## Build estático
 
 ```bash
-pnpm build
+npm build
 ```
 
 Com `output: "export"`, o Next.js gera o site estático em `out/`. O diretório pode ser servido por uma hospedagem estática compatível.

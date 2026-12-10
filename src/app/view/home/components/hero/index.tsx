@@ -13,14 +13,19 @@ import { company } from "@/config/company";
 import "./index.css";
 
 const benefits = [
-  { Icon: ShieldCheck, label: "Segurança no seu dia a dia." },
-  { Icon: Wrench, label: "Manutenção com qualidade." },
-  { Icon: Handshake, label: "Atendimento transparente." },
+  { Icon: ShieldCheck, label: "Segurança no seu dia a dia" },
+  { Icon: Wrench, label: "Manutenção com qualidade" },
+  { Icon: Handshake, label: "Atendimento transparente" },
 ];
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="hero" id="inicio">
+    <section
+      aria-labelledby="hero-title"
+      className="hero"
+      id="inicio"
+      tabIndex={-1}
+    >
       <Container className="hero-container">
         <div className="hero-intro">
           <p className="hero-eyebrow">Manutenção automotiva</p>

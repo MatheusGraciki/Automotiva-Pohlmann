@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { company } from "@/config/company";
-import { availableNavigationItems } from "@/config/navigation";
+import type { availableNavigationItems } from "@/config/navigation";
 import "./index.css";
 
-export function MobileMenu() {
+export function MobileMenu({
+  items,
+  quoteUrl,
+}: {
+  items: typeof availableNavigationItems;
+  quoteUrl: string;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -18,23 +23,29 @@ export function MobileMenu() {
       return;
     }
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        menuButtonRef.current?.focus();
-      }
+    const desktop = window.matchMedia("(width >= 60rem)");
+    function closeOnDesktop() {
+      if (desktop.matches) setIsOpen(false);
     }
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [isOpen]);
 
-  function closeMenu() {
-    setIsOpen(false);
+  function closeOnBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
   }
 
   return (
-    <>
+    <div
+      className="site-header-mobile"
+      onBlur={closeOnBlur}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          setIsOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}
+    >
       <button
         ref={menuButtonRef}
         aria-label={
@@ -57,9 +68,9 @@ export function MobileMenu() {
         <Container>
           <nav aria-label="Navegação principal" className="mobile-navigation">
             <ul className="mobile-navigation-links">
-              {availableNavigationItems.map((item) => (
+              {items.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} onClick={closeMenu}>
+                  <a href={item.href} onClick={() => setIsOpen(false)}>
                     {item.label}
                   </a>
                 </li>
@@ -67,7 +78,7 @@ export function MobileMenu() {
             </ul>
             <Button
               className="mobile-navigation-quote"
-              href={company.whatsapp.url}
+              href={quoteUrl}
               rel="noreferrer"
               target="_blank"
             >
@@ -81,6 +92,6 @@ export function MobileMenu() {
           </nav>
         </Container>
       </div>
-    </>
+    </div>
   );
 }

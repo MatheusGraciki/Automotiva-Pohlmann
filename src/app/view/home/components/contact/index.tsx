@@ -20,7 +20,12 @@ export function Contact() {
   const locationUrl = directionsUrl ?? mapsUrl;
 
   return (
-    <section aria-labelledby="contact-title" className="contact" id="contato">
+    <section
+      aria-labelledby="contact-title"
+      className="contact"
+      id="contato"
+      tabIndex={-1}
+    >
       <Container className="contact-layout">
         <div className="contact-content">
           <SectionHeading

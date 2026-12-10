@@ -16,6 +16,12 @@ export const metadata: Metadata = {
     url: seo.canonicalUrl,
     images: seo.shareImage ? [seo.shareImage] : undefined,
   },
+  twitter: {
+    card: seo.shareImage ? "summary_large_image" : "summary",
+    title: seo.title,
+    description: seo.description,
+    images: seo.shareImage ? [seo.shareImage] : undefined,
+  },
 };
 
 export default function Page() {

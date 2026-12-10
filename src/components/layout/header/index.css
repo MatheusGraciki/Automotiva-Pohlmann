@@ -7,7 +7,7 @@
 }
 
 .site-header-inner {
-  min-height: 5.25rem;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,6 +43,9 @@
 }
 
 .desktop-navigation a {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
   color: var(--white);
   font-size: 0.875rem;
   font-weight: 500;
@@ -58,9 +61,13 @@
   flex: 0 0 auto;
 }
 
-@media (max-width: 59.999rem) {
+.site-header .site-header-quote:focus-visible,
+.mobile-navigation .mobile-navigation-quote:focus-visible {
+  outline-color: var(--primary);
+}
+
+@media (width < 60rem) {
   .site-header-inner {
-    min-height: 4.25rem;
     gap: var(--space-4);
   }
 

@@ -1,4 +1,6 @@
 .services-carousel {
+  --carousel-arrow-size: 2.75rem;
+
   position: relative;
   min-width: 0;
 }
@@ -26,7 +28,7 @@
 .services-carousel-cards > li {
   display: flex;
   min-width: 0;
-  flex: 0 0 min(90%, 19.5rem);
+  flex: 0 0 100%;
   scroll-snap-align: start;
 }
 
@@ -35,8 +37,8 @@
   z-index: 1;
   inset-block-start: 50%;
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--carousel-arrow-size);
+  height: var(--carousel-arrow-size);
   transform: translateY(-50%);
   place-items: center;
   border: 1px solid var(--border-subtle);
@@ -58,20 +60,45 @@
 }
 
 .services-carousel-previous {
-  inset-inline-start: -1rem;
+  inset-inline-start: -0.875rem;
 }
 
 .services-carousel-next {
-  inset-inline-end: -1rem;
+  inset-inline-end: -0.875rem;
 }
 
 @media (min-width: 40rem) {
+  .services-carousel {
+    --next-arrow-overhang: min(
+      2.5rem,
+      calc(var(--container-gutter) - var(--space-2))
+    );
+    --previous-arrow-overhang: var(--next-arrow-overhang);
+
+    padding-inline: calc(
+        var(--carousel-arrow-size) - var(--previous-arrow-overhang)
+      )
+      calc(var(--carousel-arrow-size) - var(--next-arrow-overhang));
+  }
+
   .services-carousel-cards > li {
     flex-basis: max(14rem, calc((100% - 2 * var(--card-gap)) / 3));
+  }
+
+  .services-carousel-previous {
+    inset-inline-start: calc(-1 * var(--previous-arrow-overhang));
+  }
+
+  .services-carousel-next {
+    inset-inline-end: calc(-1 * var(--next-arrow-overhang));
   }
 }
 
 @media (min-width: 64rem) {
+  .services-carousel {
+    --previous-arrow-overhang: 1.125rem;
+  }
+
   .services-carousel-cards > li {
     flex-basis: max(13rem, calc((100% - 3 * var(--card-gap)) / 4));
   }

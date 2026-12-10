@@ -19,7 +19,7 @@ export function Header() {
           <Image
             alt={company.name}
             height={151}
-            priority
+            loading="eager"
             src="/images/brand/logo-claro.png"
             width={596}
           />
@@ -49,7 +49,10 @@ export function Header() {
           Solicitar orçamento
         </Button>
 
-        <MobileMenu />
+        <MobileMenu
+          items={availableNavigationItems}
+          quoteUrl={company.whatsapp.url}
+        />
       </Container>
     </header>
   );

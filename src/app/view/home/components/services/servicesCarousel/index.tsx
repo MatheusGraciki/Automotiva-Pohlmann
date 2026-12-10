@@ -21,15 +21,15 @@ type MouseDrag = {
 };
 
 function getLoopWidth(track: HTMLUListElement) {
-  const first = track.firstElementChild;
-  const copy = track.querySelector("[data-loop-start]");
+  const first = track.querySelector<HTMLLIElement>(":scope > li");
+  const copy = track.querySelector<HTMLLIElement>("[data-loop-start]");
   if (!first || !copy) return 0;
 
-  return copy.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  return copy.offsetLeft - first.offsetLeft;
 }
 
 function normalizeLoop(track: HTMLUListElement, width = getLoopWidth(track)) {
-  if (width > 0 && track.scrollLeft >= width - 0.5) {
+  if (width > 0 && track.scrollLeft >= width - 1) {
     track.scrollTo({
       left: Math.max(0, track.scrollLeft - width),
       behavior: "instant",
@@ -40,6 +40,7 @@ function normalizeLoop(track: HTMLUListElement, width = getLoopWidth(track)) {
 export function ServicesCarousel({ children }: { children: ReactNode }) {
   const trackId = useId();
   const trackRef = useRef<HTMLUListElement>(null);
+  const arrowTarget = useRef<number | null>(null);
   const mouseDrag = useRef<MouseDrag | null>(null);
   const isTouching = useRef(false);
 
@@ -48,7 +49,10 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
     if (!track) return;
 
     const settleLoop = () => {
-      if (!mouseDrag.current && !isTouching.current) normalizeLoop(track);
+      if (!mouseDrag.current && !isTouching.current) {
+        arrowTarget.current = null;
+        normalizeLoop(track);
+      }
     };
 
     if ("onscrollend" in document.documentElement) {
@@ -73,19 +77,44 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
     const track = trackRef.current;
     if (!track) return;
 
-    const [first, second] = track.children;
-    if (!first || !second) return;
+    const cards = Array.from(
+      track.querySelectorAll<HTMLLIElement>(":scope > li"),
+    );
+    const cardCount = cards.findIndex((card) =>
+      card.hasAttribute("data-loop-start"),
+    );
+    if (cardCount <= 0) return;
 
-    const step =
-      second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const width = getLoopWidth(track);
-    normalizeLoop(track, width);
-    if (direction === -1 && width > 0 && track.scrollLeft < 1) {
-      track.scrollTo({ left: width - step, behavior: "instant" });
+    const origin = cards[0].offsetLeft;
+    const offsets = cards.map((card) => card.offsetLeft - origin);
+    const width = offsets[cardCount];
+    if (width <= 0) return;
+
+    const current =
+      arrowTarget.current ?? Math.round((track.scrollLeft * cardCount) / width);
+    let next = current + direction;
+
+    if (next < 0) {
+      arrowTarget.current = null;
+      track.scrollTo({ left: offsets[cardCount - 1], behavior: "instant" });
       return;
     }
 
-    track.scrollBy({ left: direction * step });
+    const scrollLimit = track.scrollWidth - track.clientWidth;
+    if (next >= offsets.length || offsets[next] > scrollLimit + 1) {
+      normalizeLoop(track, width);
+      next -= cardCount;
+    }
+
+    const left = offsets[next];
+    if (Math.abs(track.scrollLeft - left) < 1) {
+      arrowTarget.current = null;
+      track.scrollTo({ left, behavior: "instant" });
+      return;
+    }
+
+    arrowTarget.current = next;
+    track.scrollTo({ left });
   }
 
   function startDrag(event: PointerEvent<HTMLUListElement>) {
@@ -93,6 +122,7 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
 
     event.preventDefault();
+    arrowTarget.current = null;
     track.setPointerCapture(event.pointerId);
     mouseDrag.current = {
       pointerId: event.pointerId,
@@ -122,6 +152,7 @@ export function ServicesCarousel({ children }: { children: ReactNode }) {
   function trackTouch(event: TouchEvent<HTMLUListElement>) {
     if (event.type === "touchstart") {
       const track = event.currentTarget;
+      arrowTarget.current = null;
       track.scrollTo({ left: track.scrollLeft, behavior: "instant" });
     }
     isTouching.current = event.touches.length > 0;
